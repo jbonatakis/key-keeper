@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Key Keeper Test</title>
+  </head>
+  <body>
+    <h1>Key Keeper Test</h1>
+    <button id="run-request">Run Non-Streaming Request</button>
+    <button id="run-stream">Run Streaming Request</button>
+    <pre id="output"></pre>
+
+    <script>
+      const output = document.getElementById("output");
+
+      function log(message) {
+        output.textContent += message + "\n";
+      }
+
+      document.getElementById("run-request").addEventListener("click", async () => {
+        output.textContent = "";
+        try {
+          const result = await window.keyKeeper.request({
+            version: 1,
+            operation: "responses.create",
+            provider: "openai",
+            params: {
+              model: "gpt-4o-mini",
+              messages: [{ role: "user", content: "Hello from test page." }],
+            },
+          });
+          log(JSON.stringify(result, null, 2));
+        } catch (error) {
+          log(`Error: ${JSON.stringify(error)}`);
+        }
+      });
+
+      document.getElementById("run-stream").addEventListener("click", () => {
+        output.textContent = "";
+        window.keyKeeper.request(
+          {
+            version: 1,
+            operation: "responses.create",
+            provider: "openai",
+            params: {
+              model: "gpt-4o-mini",
+              messages: [{ role: "user", content: "Stream from test page." }],
+            },
+            stream: true,
+          },
+          (chunk) => {
+            log(JSON.stringify(chunk));
+          }
+        );
+      });
+    </script>
+  </body>
+</html>

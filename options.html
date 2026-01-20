@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Key Keeper Options</title>
+  </head>
+  <body>
+    <main>
+      <h1>Key Keeper Options</h1>
+
+      <section id="api-keys">
+        <h2>API Keys</h2>
+        <form id="api-key-form">
+          <label for="provider-name">Provider</label>
+          <input id="provider-name" name="provider" type="text" required />
+
+          <label for="api-key">API Key</label>
+          <input id="api-key" name="key" type="password" required />
+
+          <label for="ttl-seconds">TTL (seconds)</label>
+          <input id="ttl-seconds" name="ttlSeconds" type="number" min="0" />
+
+          <button type="submit">Save Key</button>
+        </form>
+
+        <div>
+          <h3>Stored Keys</h3>
+          <table id="api-keys-table">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Expires</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="allowlist">
+        <h2>Origin Allowlist</h2>
+        <form id="allowlist-form">
+          <label for="allowlist-origin">Origin</label>
+          <input id="allowlist-origin" name="origin" type="url" required />
+          <button type="submit">Add Origin</button>
+        </form>
+
+        <ul id="allowlist-list"></ul>
+      </section>
+
+      <section id="policies">
+        <h2>Policies</h2>
+        <form id="policy-form">
+          <label for="policy-origin">Origin</label>
+          <input id="policy-origin" name="origin" type="url" required />
+
+          <label for="policy-provider">Provider</label>
+          <input id="policy-provider" name="provider" type="text" required />
+
+          <label for="policy-operations">Allowed Operations (comma-separated)</label>
+          <input
+            id="policy-operations"
+            name="allowedOperations"
+            type="text"
+            required
+          />
+
+          <label for="policy-token-cap">Token Cap</label>
+          <input
+            id="policy-token-cap"
+            name="tokenCap"
+            type="number"
+            min="0"
+            required
+          />
+
+          <label for="policy-streaming">
+            <input
+              id="policy-streaming"
+              name="allowStreaming"
+              type="checkbox"
+            />
+            Allow streaming responses
+          </label>
+
+          <button type="submit">Save Policy</button>
+        </form>
+
+        <div>
+          <h3>Current Policies</h3>
+          <table id="policies-table">
+            <thead>
+              <tr>
+                <th>Origin</th>
+                <th>Provider</th>
+                <th>Operations</th>
+                <th>Token Cap</th>
+                <th>Streaming</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="status">
+        <h2>Status</h2>
+        <p id="status-message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="options.js" defer></script>
+  </body>
+</html>
