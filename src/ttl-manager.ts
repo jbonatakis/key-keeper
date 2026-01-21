@@ -1,5 +1,5 @@
-import { getStorage, removeApiKey } from "./storage-service";
-import { isKeyExpired } from "./storage-schema";
+import { getStorage, removeApiKey } from "./storage-service.js";
+import { isKeyExpired } from "./storage-schema.js";
 
 const ALARM_NAME = "key-keeper-ttl";
 const PERIOD_MINUTES = 60;

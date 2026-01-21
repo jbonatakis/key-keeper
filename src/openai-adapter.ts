@@ -1,4 +1,9 @@
-import { BaseProviderAdapter } from "./provider-adapter.js";
+import {
+  BaseProviderAdapter,
+  ProviderExecuteResult,
+  ProviderParams,
+  ProviderStreamChunk,
+} from "./provider-adapter.js";
 
 const OPENAI_ENDPOINT = "https://api.openai.com/v1/chat/completions";
 
@@ -7,7 +12,11 @@ export class OpenAIAdapter extends BaseProviderAdapter {
     super("openai");
   }
 
-  async executeOperation(operation, params, apiKey) {
+  async executeOperation(
+    operation: string,
+    params: ProviderParams,
+    apiKey: string
+  ): Promise<ProviderExecuteResult> {
     if (operation !== "responses.create") {
       throw new Error(`Unsupported operation: ${operation}`);
     }
@@ -32,7 +41,11 @@ export class OpenAIAdapter extends BaseProviderAdapter {
     return { data, usage: data.usage };
   }
 
-  async *executeOperationStream(operation, params, apiKey) {
+  async *executeOperationStream(
+    operation: string,
+    params: ProviderParams,
+    apiKey: string
+  ): AsyncIterable<ProviderStreamChunk> {
     if (operation !== "responses.create") {
       throw new Error(`Unsupported operation: ${operation}`);
     }

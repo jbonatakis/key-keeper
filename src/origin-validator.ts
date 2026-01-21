@@ -1,9 +1,9 @@
 import {
   PROTOCOL_ERROR_CODES,
   RequestMessage,
-} from "./protocol-schema";
-import { getPolicy, isOriginAllowed } from "./storage-service";
-import type { ProviderPolicy } from "./storage-schema";
+} from "./protocol-schema.js";
+import { getPolicy, isOriginAllowed } from "./storage-service.js";
+import type { ProviderPolicy } from "./storage-schema.js";
 
 export interface ValidationSuccess {
   ok: true;

@@ -1,4 +1,4 @@
-import { getPolicy, getRateLimit, setRateLimit } from "./storage-service";
+import { getPolicy, getRateLimit, setRateLimit } from "./storage-service.js";
 
 const RATE_LIMIT_PERIOD_MS = 24 * 60 * 60 * 1000;
 

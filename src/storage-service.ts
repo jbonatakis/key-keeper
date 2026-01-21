@@ -10,7 +10,7 @@ import {
   computeExpiresAt,
   createEmptyStorage,
   isKeyExpired,
-} from "./storage-schema";
+} from "./storage-schema.js";
 
 const STORAGE_KEYS = [
   "schemaVersion",

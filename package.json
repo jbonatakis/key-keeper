@@ -1,0 +1,32 @@
+{
+  "name": "key-keeper",
+  "version": "1.0.0",
+  "description": "Key Keeper is a MV3 WebExtension that stores API keys with TTL-based expiry and lets approved origins request provider-agnostic LLM operations through a versioned `postMessage` protocol.",
+  "main": "background.js",
+  "scripts": {
+    "build": "npm run build:chrome",
+    "build:chrome": "tsc -p tsconfig.json && node scripts/copy-assets.mjs chrome",
+    "build:firefox": "tsc -p tsconfig.json && node scripts/copy-assets.mjs firefox",
+    "watch": "tsc -p tsconfig.json --watch",
+    "copy": "node scripts/copy-assets.mjs chrome",
+    "copy:chrome": "node scripts/copy-assets.mjs chrome",
+    "copy:firefox": "node scripts/copy-assets.mjs firefox",
+    "clean": "rm -rf dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jbonatakis/key-keeper.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/jbonatakis/key-keeper/issues"
+  },
+  "homepage": "https://github.com/jbonatakis/key-keeper#readme",
+  "devDependencies": {
+    "@types/chrome": "^0.1.35",
+    "typescript": "^5.9.3"
+  }
+}

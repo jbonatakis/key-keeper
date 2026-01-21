@@ -1,5 +1,5 @@
-import { OpenAIAdapter } from "./openai-adapter";
-import type { ProviderAdapter } from "./provider-adapter";
+import { OpenAIAdapter } from "./openai-adapter.js";
+import type { ProviderAdapter } from "./provider-adapter.js";
 
 const registry = new Map<string, ProviderAdapter>();
 
