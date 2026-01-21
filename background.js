@@ -2,13 +2,13 @@ import {
   PROTOCOL_ERROR_CODES,
   PROTOCOL_VERSION,
   isRequestMessage,
-} from "./protocol-schema";
-import { validateOriginAndPolicy } from "./origin-validator";
-import { checkAndConsumeTokens } from "./rate-limiter";
-import { getApiKey, removeApiKey } from "./storage-service";
-import { getAdapter } from "./provider-registry";
-import { isKeyExpired } from "./storage-schema";
-import { initTtlManager } from "./ttl-manager";
+} from "./protocol-schema.js";
+import { validateOriginAndPolicy } from "./origin-validator.js";
+import { checkAndConsumeTokens } from "./rate-limiter.js";
+import { getApiKey, removeApiKey } from "./storage-service.js";
+import { getAdapter } from "./provider-registry.js";
+import { isKeyExpired } from "./storage-schema.js";
+import { initTtlManager } from "./ttl-manager.js";
 
 initTtlManager();
 
@@ -74,6 +74,22 @@ chrome.runtime.onConnect.addListener((port) => {
       return;
     }
 
+    if (typeof message.provider !== "string") {
+      sendError(
+        port,
+        message.id,
+        PROTOCOL_ERROR_CODES.INVALID_REQUEST,
+        "Provider must be a string."
+      );
+      return;
+    }
+
+    const normalizedProvider = message.provider.toLowerCase();
+    const normalizedRequest = {
+      ...message,
+      provider: normalizedProvider,
+    };
+
     if (message.version !== PROTOCOL_VERSION) {
       sendError(
         port,
@@ -95,41 +111,41 @@ chrome.runtime.onConnect.addListener((port) => {
       return;
     }
 
-    const validation = await validateOriginAndPolicy(origin, message);
+    const validation = await validateOriginAndPolicy(origin, normalizedRequest);
     if (!validation.ok) {
       sendError(port, message.id, validation.error.code, validation.error.message);
       return;
     }
 
-    const adapter = getAdapter(message.provider);
+    const adapter = getAdapter(normalizedProvider);
     if (!adapter) {
       sendError(
         port,
         message.id,
         PROTOCOL_ERROR_CODES.PROVIDER_NOT_FOUND,
-        `Unknown provider: ${message.provider}`
+        `Unknown provider: ${normalizedProvider}`
       );
       return;
     }
 
-    const apiKeyEntry = await getApiKey(message.provider);
+    const apiKeyEntry = await getApiKey(normalizedProvider);
     if (!apiKeyEntry) {
       sendError(
         port,
         message.id,
         PROTOCOL_ERROR_CODES.KEY_MISSING,
-        `No API key found for provider: ${message.provider}`
+        `No API key found for provider: ${normalizedProvider}`
       );
       return;
     }
 
     if (isKeyExpired(apiKeyEntry, Date.now())) {
-      await removeApiKey(message.provider);
+      await removeApiKey(normalizedProvider);
       sendError(
         port,
         message.id,
         PROTOCOL_ERROR_CODES.KEY_EXPIRED,
-        `API key expired for provider: ${message.provider}`
+        `API key expired for provider: ${normalizedProvider}`
       );
       return;
     }
@@ -137,7 +153,7 @@ chrome.runtime.onConnect.addListener((port) => {
     const tokenEstimate = estimateTokens(message.params);
     const rateResult = await checkAndConsumeTokens(
       origin,
-      message.provider,
+      normalizedProvider,
       tokenEstimate
     );
 

@@ -150,7 +150,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   apiKeyForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const provider = document.getElementById("provider-name")?.value?.trim();
+    const providerInput = document
+      .getElementById("provider-name")
+      ?.value?.trim();
+    const provider = providerInput ? providerInput.toLowerCase() : "";
     const key = document.getElementById("api-key")?.value?.trim();
     const ttlSecondsValue = document
       .getElementById("ttl-seconds")
@@ -200,7 +203,10 @@ document.addEventListener("DOMContentLoaded", () => {
     event.preventDefault();
     const originValue = document.getElementById("policy-origin")?.value?.trim();
     const origin = originValue ? normalizeOrigin(originValue) : null;
-    const provider = document.getElementById("policy-provider")?.value?.trim();
+    const providerInput = document
+      .getElementById("policy-provider")
+      ?.value?.trim();
+    const provider = providerInput ? providerInput.toLowerCase() : "";
     const operationsValue = document
       .getElementById("policy-operations")
       ?.value?.trim();
